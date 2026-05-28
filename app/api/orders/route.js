@@ -44,8 +44,8 @@ export async function POST(request) {
   `).join('')
 
   try {
-  // Email to customer
-  await transporter.sendMail({
+  // Email to customer (only if email provided)
+  if (email) await transporter.sendMail({
     from: `"SareeCo" <${process.env.GMAIL_USER}>`,
     to: email,
     subject: '🪡 Order Confirmed — SareeCo',
