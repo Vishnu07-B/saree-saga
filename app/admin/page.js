@@ -22,8 +22,9 @@ export default function AdminPage() {
   const [sarees, setSarees] = useState([])
   const [tab, setTab] = useState('single') // 'single' | 'bulk'
 
-  // Single add
+  // Single add/edit
   const [form, setForm] = useState({ name: '', category: '', price: '', description: '', color: '#C9A84C' })
+  const [editId, setEditId] = useState(null) // null = adding, id = editing
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(null)
   const fileRef = useRef()
@@ -63,16 +64,33 @@ export default function AdminPage() {
     const fd = new FormData()
     Object.entries(form).forEach(([k, v]) => fd.append(k, v))
     if (imageFile) fd.append('image', imageFile)
-    const res = await fetch('/api/admin/sarees', { method: 'POST', headers: { 'x-admin-password': password }, body: fd })
+    if (editId) fd.append('id', editId)
+
+    const res = await fetch('/api/admin/sarees', {
+      method: editId ? 'PUT' : 'POST',
+      headers: { 'x-admin-password': password },
+      body: fd
+    })
     const data = await res.json()
     if (data.success) {
-      setStatus('✓ Saree added successfully!')
+      setStatus(editId ? '✓ Saree updated!' : '✓ Saree added successfully!')
       setForm({ name: '', category: '', price: '', description: '', color: '#C9A84C' })
+      setEditId(null)
       setImageFile(null); setImagePreview(null)
       if (fileRef.current) fileRef.current.value = ''
       fetchSarees()
     } else setStatus('Error: ' + data.error)
     setLoading(false)
+  }
+
+  const handleEdit = (s) => {
+    setEditId(s.id)
+    setForm({ name: s.name, category: s.category || '', price: s.price, description: s.description || '', color: s.color || '#C9A84C' })
+    setImagePreview(s.image_url || null)
+    setImageFile(null)
+    setTab('single')
+    setStatus('')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleBulkFileChange = (e) => {
@@ -172,9 +190,16 @@ export default function AdminPage() {
               ))}
             </div>
 
-            {/* Single Add */}
+            {/* Single Add/Edit */}
             {tab === 'single' && (
               <form onSubmit={handleAdd}>
+              {editId && (
+                <div style={{ background: '#FFF3E0', borderRadius: 8, padding: '8px 14px', marginBottom: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#E65100', fontWeight: 600 }}>✏️ Editing saree</span>
+                  <button type="button" onClick={() => { setEditId(null); setForm({ name: '', category: '', price: '', description: '', color: '#C9A84C' }); setImagePreview(null); setImageFile(null); setStatus('') }}
+                    style={{ background: 'none', border: 'none', color: '#E65100', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>Cancel Edit</button>
+                </div>
+              )}
                 <div onClick={() => fileRef.current.click()}
                   style={{ height: 145, border: '2px dashed #E8D5D8', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginBottom: 16, overflow: 'hidden', background: '#FFF9F0' }}>
                   {imagePreview
@@ -216,7 +241,7 @@ export default function AdminPage() {
                 {status && <p style={{ color: status.startsWith('✓') ? '#2E7D32' : '#c0392b', fontSize: '0.83rem', marginBottom: 12, fontWeight: 500 }}>{status}</p>}
                 <button type="submit" disabled={loading}
                   style={{ width: '100%', padding: 12, background: loading ? '#B08080' : '#7B1A2E', color: 'white', border: 'none', borderRadius: 10, fontSize: '0.95rem', fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer' }}>
-                  {loading ? 'Adding...' : '+ Add Saree'}
+                  {loading ? (editId ? 'Saving...' : 'Adding...') : (editId ? '✓ Save Changes' : '+ Add Saree')}
                 </button>
               </form>
             )}
@@ -316,6 +341,10 @@ export default function AdminPage() {
                       <button onClick={() => handleDelete(s.id, s.name)}
                         style={{ position: 'absolute', top: 8, right: 8, width: 28, height: 28, borderRadius: '50%', background: 'rgba(200,40,40,0.88)', border: 'none', color: 'white', fontSize: '0.78rem', cursor: 'pointer', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         ✕
+                      </button>
+                      <button onClick={() => handleEdit(s)}
+                        style={{ position: 'absolute', top: 8, left: 8, width: 28, height: 28, borderRadius: '50%', background: 'rgba(201,168,76,0.92)', border: 'none', color: 'white', fontSize: '0.78rem', cursor: 'pointer', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        ✏️
                       </button>
                     </div>
                     <div style={{ padding: '11px 13px' }}>
