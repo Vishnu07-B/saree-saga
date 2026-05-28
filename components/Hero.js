@@ -16,7 +16,7 @@ export default function Hero() {
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 580, width: '100%' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(201,168,76,0.18)', border: '1px solid rgba(201,168,76,0.35)', color: '#E8C96A', padding: '6px 16px', borderRadius: 20, fontSize: '0.82rem', fontWeight: 500, marginBottom: 24, letterSpacing: '0.5px' }}>
-          ✨ Premium Saree Collection 2025
+          ✨ Premium Saree Collection
         </div>
 
         <h1 className="hero-title" style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', fontWeight: 700, color: 'white', lineHeight: 1.2, marginBottom: 20 }}>
