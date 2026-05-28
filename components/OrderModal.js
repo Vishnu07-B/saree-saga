@@ -17,8 +17,12 @@ export default function OrderModal({ showToast }) {
     return () => document.removeEventListener('openOrderModal', handler)
   }, [])
 
+  const [submitting, setSubmitting] = useState(false)
+
   const handleOrder = async () => {
-    if (!form.name || !form.email || !form.phone) { alert('Please fill all fields.'); return }
+    if (!form.name || !form.phone) { alert('Please fill name and phone number.'); return }
+    if (submitting) return
+    setSubmitting(true)
     const res = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -29,6 +33,7 @@ export default function OrderModal({ showToast }) {
       setSuccess(true)
     } else {
       alert('Something went wrong: ' + (data.error || 'Please try again.'))
+      setSubmitting(false)
     }
   }
 
@@ -43,28 +48,26 @@ export default function OrderModal({ showToast }) {
             <h2 style={{ fontFamily: 'Georgia, serif', fontSize: '1.5rem', color: '#7B1A2E', marginBottom: 6 }}>Complete Your Order</h2>
             <p style={{ color: '#8B6070', fontSize: '0.88rem', marginBottom: 26 }}>Cash on delivery available. We'll call to confirm.</p>
 
-            {[['Full Name', 'name', 'text', 'Your full name'], ['Email Address', 'email', 'email', 'your@email.com'], ['Phone Number', 'phone', 'tel', '+91 98765 43210']].map(([label, key, type, ph]) => (
+            {[['Full Name', 'name', 'text', 'Your full name', true], ['Email Address', 'email', 'email', 'your@email.com', false], ['Phone Number', 'phone', 'tel', '+91 98765 43210', true]].map(([label, key, type, ph, required]) => (
               <div key={key} style={{ marginBottom: 16 }}>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#4A2030', marginBottom: 6 }}>{label} *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#4A2030', marginBottom: 6 }}>{label}{required ? ' *' : ''}</label>
                 <input type={type} placeholder={ph} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })}
                   style={{ width: '100%', padding: '11px 15px', border: '2px solid #E8D5D8', borderRadius: 10, fontSize: '0.93rem', outline: 'none', fontFamily: 'inherit' }} />
               </div>
             ))}
 
             <div style={{ background: '#FFF9F0', borderRadius: 10, padding: '14px 16px', margin: '20px 0' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', marginBottom: 6 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem' }}>
                 <span style={{ color: '#8B6070' }}>Items ({count})</span>
                 <span style={{ fontWeight: 600 }}>{'₹' + total.toLocaleString('en-IN')}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem' }}>
-                <span style={{ color: '#8B6070' }}>Delivery</span>
-                <span style={{ color: '#2E7D32', fontWeight: 600 }}>FREE</span>
               </div>
             </div>
 
             <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
               <button onClick={() => setOpen(false)} style={{ flex: 1, padding: 11, border: '2px solid #E8D5D8', background: 'white', color: '#4A2030', borderRadius: 10, fontSize: '0.93rem', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-              <button onClick={handleOrder} style={{ flex: 2, padding: 11, background: '#7B1A2E', color: 'white', border: 'none', borderRadius: 10, fontSize: '0.93rem', fontWeight: 700, cursor: 'pointer' }}>Confirm Order</button>
+              <button onClick={handleOrder} disabled={submitting} style={{ flex: 2, padding: 11, background: submitting ? '#9B3A4E' : '#7B1A2E', color: 'white', border: 'none', borderRadius: 10, fontSize: '0.93rem', fontWeight: 700, cursor: submitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                {submitting ? <><span style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,0.4)', borderTop: '2px solid white', borderRadius: '50%', display: 'inline-block', animation: 'spin 0.7s linear infinite' }} />Placing Order...</> : 'Confirm Order'}
+              </button>
             </div>
           </>
         ) : (

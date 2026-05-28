@@ -8,6 +8,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; background: #FFF9F0; }
 ::-webkit-scrollbar-track { background: #FFF9F0; }
 ::-webkit-scrollbar-thumb { background: #7B1A2E; border-radius: 3px; }
 
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* Scroll animations */
 .fade-up {
   opacity: 0;

@@ -18,7 +18,7 @@ const transporter = nodemailer.createTransport({
 export async function POST(request) {
   const { name, email, phone, items, total } = await request.json()
 
-  if (!name || !email || !phone || !items?.length) {
+  if (!name || !phone || !items?.length) {
     return NextResponse.json({ error: 'Please fill all required fields' }, { status: 400 })
   }
 
