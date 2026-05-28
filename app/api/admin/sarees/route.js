@@ -44,7 +44,7 @@ export async function POST(request) {
   }
 
   const { error } = await supabase.from('sarees').insert({
-    name, category, price, description, color, image_url
+    name, category, price, description, color, image_url, in_stock: true
   })
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })

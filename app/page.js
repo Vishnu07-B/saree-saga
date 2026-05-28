@@ -19,7 +19,7 @@ export default function Home() {
   useEffect(() => {
     useCartStore.persist.rehydrate()
     const fetchSarees = async () => {
-      const { data } = await supabase.from('sarees').select('*').eq('in_stock', true)
+      const { data } = await supabase.from('sarees').select('*').neq('in_stock', false)
       if (data) setSarees(data)
     }
     fetchSarees()

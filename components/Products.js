@@ -9,7 +9,7 @@ export default function Products({ sarees, showToast }) {
   const { items, addItem, openCart } = useCartStore()
   const [headerRef, headerVisible] = useScrollAnimation()
   const [filtersRef, filtersVisible] = useScrollAnimation()
-  const [gridRef, gridVisible] = useScrollAnimation(0.05)
+  const [gridRef, gridVisible] = useScrollAnimation(0)
 
   const categories = ['All', ...new Set(sarees.map(s => s.category))]
   const filtered = activeCategory === 'All' ? sarees : sarees.filter(s => s.category === activeCategory)
