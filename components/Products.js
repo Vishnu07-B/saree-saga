@@ -3,16 +3,21 @@
 import { useState } from 'react'
 import { useCartStore } from '../store/cartStore'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import SareeModal from './SareeModal'
 
 export default function Products({ sarees, showToast }) {
   const [activeCategory, setActiveCategory] = useState('All')
+  const [search, setSearch] = useState('')
+  const [selectedSaree, setSelectedSaree] = useState(null)
   const { items, addItem, openCart } = useCartStore()
   const [headerRef, headerVisible] = useScrollAnimation()
   const [filtersRef, filtersVisible] = useScrollAnimation()
   const [gridRef, gridVisible] = useScrollAnimation(0)
 
   const categories = ['All', ...new Set(sarees.map(s => s.category))]
-  const filtered = activeCategory === 'All' ? sarees : sarees.filter(s => s.category === activeCategory)
+  const filtered = sarees
+    .filter(s => activeCategory === 'All' || s.category === activeCategory)
+    .filter(s => !search || s.name?.toLowerCase().includes(search.toLowerCase()) || s.category?.toLowerCase().includes(search.toLowerCase()))
   const isInCart = (id) => items.some(i => i.id === id)
 
   const formatPrice = (price) => '₹' + price.toLocaleString('en-IN')
@@ -32,6 +37,21 @@ export default function Products({ sarees, showToast }) {
         <p style={{ color: '#8B6070', fontSize: '0.97rem', maxWidth: 480, margin: '0 auto' }}>Handpicked from master weavers across India. Authentic craftsmanship, delivered to your door.</p>
       </div>
 
+      {/* Search Bar */}
+      <div style={{ maxWidth: 420, margin: '0 auto 32px', position: 'relative' }}>
+        <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', fontSize: '1rem', opacity: 0.5 }}>🔍</span>
+        <input
+          type="text"
+          placeholder="Search sarees by name or category..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          style={{ width: '100%', padding: '12px 16px 12px 42px', border: '2px solid #E8D5D8', borderRadius: 30, fontSize: '0.92rem', outline: 'none', fontFamily: 'inherit', background: 'white', boxSizing: 'border-box', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}
+        />
+        {search && (
+          <button onClick={() => setSearch('')} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', color: '#8B6070' }}>✕</button>
+        )}
+      </div>
+
       {/* Category Filters */}
       <div ref={filtersRef} className={`stagger ${filtersVisible ? 'visible' : ''}`} style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
         {categories.map(cat => (
@@ -42,10 +62,20 @@ export default function Products({ sarees, showToast }) {
         ))}
       </div>
 
+      {/* No results */}
+      {filtered.length === 0 && (
+        <div style={{ textAlign: 'center', padding: '48px 0', color: '#8B6070' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>🔍</div>
+          <p style={{ fontWeight: 600 }}>No sarees found for "{search}"</p>
+          <p style={{ fontSize: '0.85rem', marginTop: 6 }}>Try a different name or category</p>
+        </div>
+      )}
+
       {/* Grid */}
       <div ref={gridRef} className={`stagger ${gridVisible ? 'visible' : ''}`} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: 28 }}>
         {filtered.map(saree => (
           <div key={saree.id}
+            onClick={() => setSelectedSaree(saree)}
             style={{ background: 'white', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.06)', transition: 'transform 0.3s ease, box-shadow 0.3s ease', cursor: 'pointer' }}
             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-7px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(123,26,46,0.18)' }}
             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 16px rgba(0,0,0,0.06)' }}>
@@ -65,7 +95,7 @@ export default function Products({ sarees, showToast }) {
               <p style={{ fontSize: '0.83rem', color: '#8B6070', lineHeight: 1.55, marginBottom: 14, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{saree.description}</p>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: '1.18rem', fontWeight: 700, color: '#7B1A2E', fontFamily: 'Georgia, serif' }}>{formatPrice(saree.price)}</span>
-                <button onClick={() => handleAdd(saree)}
+                <button onClick={e => { e.stopPropagation(); handleAdd(saree) }}
                   style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '7px 16px', borderRadius: 20, background: isInCart(saree.id) ? '#2E7D32' : '#7B1A2E', color: 'white', fontSize: '0.82rem', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'background 0.2s' }}>
                   {isInCart(saree.id) ? '✓ Added' : '+ Cart'}
                 </button>
@@ -74,6 +104,12 @@ export default function Products({ sarees, showToast }) {
           </div>
         ))}
       </div>
+      <SareeModal
+        saree={selectedSaree}
+        onClose={() => setSelectedSaree(null)}
+        onAddToCart={(saree) => { handleAdd(saree) }}
+        inCart={selectedSaree ? isInCart(selectedSaree.id) : false}
+      />
     </section>
   )
 }
