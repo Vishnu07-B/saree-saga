@@ -2,10 +2,14 @@
 
 import { useState } from 'react'
 import { useCartStore } from '../store/cartStore'
+import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 export default function Products({ sarees, showToast }) {
   const [activeCategory, setActiveCategory] = useState('All')
   const { items, addItem, openCart } = useCartStore()
+  const [headerRef, headerVisible] = useScrollAnimation()
+  const [filtersRef, filtersVisible] = useScrollAnimation()
+  const [gridRef, gridVisible] = useScrollAnimation(0.05)
 
   const categories = ['All', ...new Set(sarees.map(s => s.category))]
   const filtered = activeCategory === 'All' ? sarees : sarees.filter(s => s.category === activeCategory)
@@ -22,14 +26,14 @@ export default function Products({ sarees, showToast }) {
     <section id="collection" style={{ padding: '80px 5%', background: '#FFF9F0' }}>
 
       {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: 48 }}>
+      <div ref={headerRef} className={`fade-up ${headerVisible ? 'visible' : ''}`} style={{ textAlign: 'center', marginBottom: 48 }}>
         <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2.5px', color: '#7B1A2E', marginBottom: 10 }}>Our Collection</span>
         <h2 style={{ fontFamily: 'Georgia, serif', fontSize: '2.1rem', fontWeight: 700, color: '#1A0A0E', marginBottom: 12 }}>Exquisite Sarees for Every Occasion</h2>
         <p style={{ color: '#8B6070', fontSize: '0.97rem', maxWidth: 480, margin: '0 auto' }}>Handpicked from master weavers across India. Authentic craftsmanship, delivered to your door.</p>
       </div>
 
       {/* Category Filters */}
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
+      <div ref={filtersRef} className={`stagger ${filtersVisible ? 'visible' : ''}`} style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
         {categories.map(cat => (
           <button key={cat} onClick={() => setActiveCategory(cat)}
             style={{ padding: '8px 22px', borderRadius: 25, border: `2px solid ${activeCategory === cat ? '#7B1A2E' : '#E8D5D8'}`, background: activeCategory === cat ? '#7B1A2E' : 'white', color: activeCategory === cat ? 'white' : '#4A2030', fontSize: '0.88rem', fontWeight: 500, cursor: 'pointer', transition: 'all 0.2s' }}>
@@ -39,7 +43,7 @@ export default function Products({ sarees, showToast }) {
       </div>
 
       {/* Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: 28 }}>
+      <div ref={gridRef} className={`stagger ${gridVisible ? 'visible' : ''}`} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: 28 }}>
         {filtered.map(saree => (
           <div key={saree.id}
             style={{ background: 'white', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.06)', transition: 'transform 0.3s ease, box-shadow 0.3s ease', cursor: 'pointer' }}

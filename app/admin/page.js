@@ -105,7 +105,7 @@ export default function AdminPage() {
     return (
       <div style={{ minHeight: '100vh', background: '#FFF9F0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ background: 'white', padding: 48, borderRadius: 20, width: '100%', maxWidth: 400, boxShadow: '0 8px 40px rgba(0,0,0,0.1)' }}>
-          <div style={{ fontFamily: 'Georgia, serif', fontSize: '2rem', color: '#C9A84C', textAlign: 'center', marginBottom: 4 }}>SareeSaga</div>
+          <div style={{ fontFamily: 'Georgia, serif', fontSize: '2rem', color: '#C9A84C', textAlign: 'center', marginBottom: 4 }}>SareeCo</div>
           <p style={{ color: '#8B6070', textAlign: 'center', marginBottom: 36, fontSize: '0.9rem' }}>Admin Panel</p>
           <form onSubmit={handleLogin}>
             <input
@@ -129,7 +129,7 @@ export default function AdminPage() {
     <div style={{ minHeight: '100vh', background: '#FFF9F0' }}>
       {/* Header */}
       <div style={{ background: 'linear-gradient(135deg,#7B1A2E,#3D0D1A)', padding: '18px 5%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ fontFamily: 'Georgia, serif', fontSize: '1.4rem', color: '#C9A84C' }}>SareeSaga Admin</div>
+        <div style={{ fontFamily: 'Georgia, serif', fontSize: '1.4rem', color: '#C9A84C' }}>SareeCo Admin</div>
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
           <a href="/" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '0.85rem' }}>← View Site</a>
           <button onClick={() => { localStorage.removeItem('admin_pw'); setAuth(false); setPassword('') }}

@@ -27,7 +27,7 @@ export async function POST(request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
   await transporter.sendMail({
-    from: `"SareeSaga Requests" <${process.env.GMAIL_USER}>`,
+    from: `"SareeCo Requests" <${process.env.GMAIL_USER}>`,
     to: process.env.OWNER_EMAIL,
     subject: `🪡 Saree Request — ${name} — ${saree_type}`,
     html: `

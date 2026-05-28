@@ -46,13 +46,14 @@ export async function POST(request) {
   try {
   // Email to customer
   await transporter.sendMail({
-    from: `"SareeSaga" <${process.env.GMAIL_USER}>`,
+    from: `"SareeCo" <${process.env.GMAIL_USER}>`,
     to: email,
-    subject: '🪡 Order Confirmed — SareeSaga',
+    subject: '🪡 Order Confirmed — SareeCo',
+
     html: `
       <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#FFF9F0;border-radius:16px;overflow:hidden;">
         <div style="background:linear-gradient(135deg,#7B1A2E,#3D0D1A);padding:40px;text-align:center;">
-          <h1 style="color:#C9A84C;font-family:Georgia,serif;font-size:2rem;margin:0;">SareeSaga</h1>
+          <h1 style="color:#C9A84C;font-family:Georgia,serif;font-size:2rem;margin:0;">SareeCo</h1>
           <p style="color:rgba(255,255,255,0.8);margin:8px 0 0;">Drape Your Story</p>
         </div>
         <div style="padding:40px;">
@@ -85,7 +86,7 @@ export async function POST(request) {
           <p style="color:#8B6070;font-size:0.85rem;margin-top:32px;">Questions? Reply to this email or call us at +91 98765 43210</p>
         </div>
         <div style="background:#5A1020;padding:20px;text-align:center;">
-          <p style="color:rgba(255,255,255,0.5);font-size:0.8rem;margin:0;">© 2025 SareeSaga. All rights reserved.</p>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.8rem;margin:0;">© 2025 SareeCo. All rights reserved.</p>
         </div>
       </div>
     `
@@ -93,7 +94,7 @@ export async function POST(request) {
 
   // Email to owner
   await transporter.sendMail({
-    from: `"SareeSaga Orders" <${process.env.GMAIL_USER}>`,
+    from: `"SareeCo Orders" <${process.env.GMAIL_USER}>`,
     to: process.env.OWNER_EMAIL,
     subject: `🛒 New Order — ${name} — ${formatPrice(total)}`,
     html: `

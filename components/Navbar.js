@@ -12,7 +12,7 @@ export default function Navbar() {
       <a href="#home" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
         <div style={{ width: 40, height: 40, background: 'linear-gradient(135deg, #7B1A2E, #C9A84C)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🪡</div>
         <span style={{ fontSize: '1.5rem', fontWeight: 700, color: '#7B1A2E', fontFamily: 'Georgia, serif' }}>
-          Saree<span style={{ color: '#C9A84C' }}>Saga</span>
+          Saree<span style={{ color: '#C9A84C' }}>Co</span>
         </span>
       </a>
 

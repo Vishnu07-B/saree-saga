@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'SareeSaga — Drape Your Story',
-  description: 'Premium saree collection — Silk, Cotton, Bridal & Designer sarees delivered to your door.',
+  title: 'SareeCo — South Indian Sarees',
+  description: 'Premium South Indian saree collection — Silk, Cotton, Kanjivaram & more, delivered to your door.',
 }
 
 export default function RootLayout({ children }) {
